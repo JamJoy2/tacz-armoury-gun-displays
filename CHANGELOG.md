@@ -1,5 +1,12 @@
 # TaCZ Armoury Gun Displays changelog
 
+## 0.4.1 (10 Dec 2026)
+- **Gun Rack: guns stand barrel up** (they were upside down, stock up) and a touch smaller (0.85) so four fit
+  without crowding. poses.json "gun_rack" rotation is now [0, 125, -90].
+- **Attachments sized by type** (James: "make more sense"): the 2x for everything made scopes big and left grips
+  tiny. Now grip 3x, laser 2.6x, stock 1.8x, scope 1.7x, muzzle 1.6x, extended mag 1.4x (core AttachmentScale,
+  overridable in poses.json "attachment_scale").
+
 ## 0.4.0 (10 Dec 2026)
 - **Gun Rack** (James: "add in gun stand"): a steel floor rack, four long guns standing barrel up side by side, drawn
   with TaCZ's own models. Crouch + right-click with a gun puts it in the slot you clicked (or the nearest free one);
@@ -11,7 +18,7 @@
   grips are drawn 2x on the Wall Display; extended mags stay as they were. The type comes from TaCZ (worked out once
   when the item goes on, not every frame). Tune per type under "attachment_scale" in poses.json (F3+T).
 - The slot menu is shared by both displays, each with its own menu type.
-- A Forge 1.20.1 build of the same version lives in `tacz-armoury-1.20.1/` (asked for by players).
+- A Forge 1.20.1 build of the same version lives in `tacz-armoury/forge-1.20.1/` (asked for by players).
 
 ## 0.3.1 (8 Dec 2026)
 - **Held and inventory look** (James: "the icon in the player's hand looks like a black / brown flat square"): the

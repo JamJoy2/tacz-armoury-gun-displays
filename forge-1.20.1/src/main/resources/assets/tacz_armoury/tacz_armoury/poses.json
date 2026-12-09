@@ -1,0 +1,372 @@
+{
+  "_comment": "Where items sit on displays. Blocks from the centre of the panel's front face: offset [right, up, out]; rotation [x, y, z] degrees (Y, then X, then Z); scale (an item frame draws at 0.5). Edit and press F3+T in game to see it, no rebuild. For the ammo_shelf the origin is the centre of the back panel's front face. One entry per slot, by item kind: long_gun, pistol, ammo, ammo_box, attachment (or default). gun_rack: origin = the block's centre; guns stand barrel up (rotation z -90 stands them barrel up; 90 is barrel down). attachment_scale: size multiplier per TaCZ attachment type, on top of the slot's scale.",
+  "wall_display": [
+    {
+      "_slot": "0: long gun, across the top half",
+      "long_gun": {
+        "offset": [
+          0.0,
+          0.24,
+          0.07
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.95
+      }
+    },
+    {
+      "_slot": "1: pistol, bottom left",
+      "pistol": {
+        "offset": [
+          -0.24,
+          -0.24,
+          0.06
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.6
+      }
+    },
+    {
+      "_slot": "2: ammo or attachment, bottom right (lower)",
+      "ammo": {
+        "offset": [
+          0.25,
+          -0.37,
+          0.05
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          0.25,
+          -0.37,
+          0.06
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.2
+      },
+      "attachment": {
+        "offset": [
+          0.25,
+          -0.37,
+          0.05
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      }
+    },
+    {
+      "_slot": "3: ammo or attachment, bottom right (upper, above slot 2)",
+      "ammo": {
+        "offset": [
+          0.25,
+          -0.13,
+          0.05
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          0.25,
+          -0.13,
+          0.06
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.2
+      },
+      "attachment": {
+        "offset": [
+          0.25,
+          -0.13,
+          0.05
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      }
+    }
+  ],
+  "ammo_shelf": [
+    {
+      "_slot": "0: bottom shelf, left",
+      "ammo": {
+        "offset": [
+          -0.31,
+          -0.3,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          -0.31,
+          -0.27999999999999997,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "_slot": "1: bottom shelf, middle",
+      "ammo": {
+        "offset": [
+          0.0,
+          -0.3,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          0.0,
+          -0.27999999999999997,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "_slot": "2: bottom shelf, right",
+      "ammo": {
+        "offset": [
+          0.31,
+          -0.3,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          0.31,
+          -0.27999999999999997,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "_slot": "3: top shelf, left",
+      "ammo": {
+        "offset": [
+          -0.31,
+          0.2,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          -0.31,
+          0.22,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "_slot": "4: top shelf, middle",
+      "ammo": {
+        "offset": [
+          0.0,
+          0.2,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          0.0,
+          0.22,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.3
+      }
+    },
+    {
+      "_slot": "5: top shelf, right",
+      "ammo": {
+        "offset": [
+          0.31,
+          0.2,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.4
+      },
+      "ammo_box": {
+        "offset": [
+          0.31,
+          0.22,
+          0.3
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": 0.3
+      }
+    }
+  ],
+  "attachment_scale": {
+    "_note": "0.4.1 (James: rack guns upside down; attachments should make sense): sized by type so they read next to the rifle: grips and lasers are tiny models so they get the most, scopes and stocks less, mags a little. Tune here and press F3+T.",
+    "scope": 1.7,
+    "muzzle": 1.6,
+    "laser": 2.6,
+    "grip": 3.0,
+    "stock": 1.8,
+    "extended_mag": 1.4
+  },
+  "gun_rack": [
+    {
+      "_slot": "0: left",
+      "long_gun": {
+        "offset": [
+          -0.34,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          125,
+          -90
+        ],
+        "scale": 0.85
+      }
+    },
+    {
+      "_slot": "1: left middle",
+      "long_gun": {
+        "offset": [
+          -0.115,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          125,
+          -90
+        ],
+        "scale": 0.85
+      }
+    },
+    {
+      "_slot": "2: right middle",
+      "long_gun": {
+        "offset": [
+          0.115,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          125,
+          -90
+        ],
+        "scale": 0.85
+      }
+    },
+    {
+      "_slot": "3: right",
+      "long_gun": {
+        "offset": [
+          0.34,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          125,
+          -90
+        ],
+        "scale": 0.85
+      }
+    }
+  ]
+}

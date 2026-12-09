@@ -26,9 +26,9 @@
 
 - **Wall Display** pegboard panels in two finishes: **steel** and **tan**. Each finish has four texture variants (clean, scuffed, stained, marked with tape and a tool outline), picked at random when you place a panel, so a long wall looks lived-in instead of tiled.
 - Four slots per panel:
-  - a long gun across the top
-  - a pistol bottom left
-  - two small slots bottom right, stacked, for ammo, ammo boxes or attachments
+    - a long gun across the top
+    - a pistol bottom left
+    - two small slots bottom right, stacked, for ammo, ammo boxes or attachments
 - Panels placed side by side read as one continuous pegboard wall.
 - Works with any gun pack that adds guns to TaCZ. Guns are sorted by TaCZ's own gun type.
 - **Ammo Shelf**: a steel shelf unit with two shelves of three spots. Right-click TaCZ ammo or an ammo box onto a spot and it stands there with TaCZ's own model; right-click empty-handed to take it back. Hoppers can fill it (ammo only).
@@ -64,8 +64,8 @@ Modpack makers and resource pack authors can change how each item sits on the bo
 
 ### Requirements and compatibility
 
-- Minecraft 1.21.1, NeoForge
-- **Timeless and Classics Zero (TaCZ) 1.1.0 or newer**, required
+- Minecraft 1.21.1 (NeoForge) or 1.20.1 (Forge)
+- **Timeless and Classics Zero (TaCZ) 1.1.0 or newer** for your version, required
 - Needed on both client and server
 
 ### FAQ
@@ -88,7 +88,7 @@ Made by JamJoy. The pegboard textures are drawn by a small script in the source 
 
 - **File (1.21.1):** `tacz-armoury/build/libs/tacz_armoury-0.4.0.jar` (from `.\gradlew build` in `zct\`)
 - **Display name:** TaCZ Armoury Gun Displays 0.4.0 (NeoForge 1.21.1)
-- **File (1.20.1):** `tacz-armoury-1.20.1/build/libs/tacz_armoury-1.20.1-0.4.0.jar` (from `.\gradlew build` in `tacz-armoury-1.20.1\`); game version 1.20.1, loader Forge
+- **File (1.20.1):** `tacz-armoury/forge-1.20.1/build/libs/tacz_armoury-1.20.1-0.4.0.jar` (from `.\gradlew build` in `tacz-armoury\forge-1.20.1\`); game version 1.20.1, loader Forge
 - **Display name:** TaCZ Armoury Gun Displays 0.4.0 (Forge 1.20.1)
 - **Release type:** Beta
 - **Game version:** 1.21.1, **Loader:** NeoForge, **Environment:** Client and Server

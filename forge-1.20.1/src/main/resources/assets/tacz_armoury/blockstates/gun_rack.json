@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "tacz_armoury:block/gun_rack"
+    },
+    "facing=west": {
+      "model": "tacz_armoury:block/gun_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tacz_armoury:block/gun_rack",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "tacz_armoury:block/gun_rack",
+      "y": 270
+    }
+  }
+}

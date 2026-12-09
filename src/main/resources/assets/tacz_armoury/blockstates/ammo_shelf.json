@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "tacz_armoury:block/ammo_shelf"
+    },
+    "facing=west": {
+      "model": "tacz_armoury:block/ammo_shelf",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tacz_armoury:block/ammo_shelf",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "tacz_armoury:block/ammo_shelf",
+      "y": 270
+    }
+  }
+}

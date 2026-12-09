@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// 0.4.0 (10 Dec 2026): TaCZ Armoury Gun Displays for Forge 1.20.1 (a player asked for it). Its own build: Java 17 and
+// Forge, not part of the zct\ NeoForge 1.21.1 build. The core (layouts, item kinds) is shared with the 1.21.1 mod one folder up (../core).
+rootProject.name = 'tacz-armoury-1.20.1'

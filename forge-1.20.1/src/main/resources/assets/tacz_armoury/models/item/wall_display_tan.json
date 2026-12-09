@@ -1,0 +1,8 @@
+{
+  "parent": "tacz_armoury:item/wall_display_base",
+  "textures": {
+    "front": "tacz_armoury:block/pegboard_tan_0",
+    "edge": "tacz_armoury:block/pegboard_tan_edge",
+    "particle": "tacz_armoury:block/pegboard_tan_0"
+  }
+}

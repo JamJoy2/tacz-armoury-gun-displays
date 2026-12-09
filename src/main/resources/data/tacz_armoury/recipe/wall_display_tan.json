@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["SSS", "PPP"],
+  "key": {"S": {"item": "minecraft:stick"}, "P": {"tag": "minecraft:planks"}},
+  "result": {"id": "tacz_armoury:wall_display_tan", "count": 4}
+}

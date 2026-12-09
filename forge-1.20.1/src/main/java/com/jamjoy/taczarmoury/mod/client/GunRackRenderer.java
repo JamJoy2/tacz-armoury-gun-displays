@@ -1,0 +1,62 @@
+package com.jamjoy.taczarmoury.mod.client;
+
+import com.jamjoy.taczarmoury.core.RackLayout;
+import com.jamjoy.taczarmoury.mod.ArmouryConfig;
+import com.jamjoy.taczarmoury.mod.block.GunRackBlock;
+import com.jamjoy.taczarmoury.mod.block.GunRackBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * 0.4.0: draws a Gun Rack's guns standing barrel up, with TaCZ's own models (FIXED, like the other displays). Places
+ * come from poses.json ("gun_rack", one entry per slot): tune them in game with F3+T. The frame: x your right as you
+ * face the rack's front, y up, z out of the front; origin = the centre of the block.
+ */
+public class GunRackRenderer implements BlockEntityRenderer<GunRackBlockEntity> {
+    private final ItemRenderer items;
+
+    public GunRackRenderer(BlockEntityRendererProvider.Context ctx) {
+        this.items = ctx.getItemRenderer();
+    }
+
+    @Override
+    public void render(GunRackBlockEntity be, float partialTick, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+        if (be.isEmpty()) return;
+        BlockState state = be.getBlockState();
+        if (!state.hasProperty(GunRackBlock.FACING)) return;
+        Direction facing = state.getValue(GunRackBlock.FACING);
+        ps.pushPose();
+        ps.translate(0.5, 0.5, 0.5);
+        ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
+        int seed = (int) be.getBlockPos().asLong();
+        for (int i = 0; i < RackLayout.SIZE; i++) {
+            ItemStack stack = be.getItem(i);
+            if (stack.isEmpty()) continue;
+            Poses.Pose p = Poses.get("gun_rack", i, be.kind(i));
+            ps.pushPose();
+            ps.translate(p.x(), p.y(), p.z());
+            if (p.ry() != 0) ps.mulPose(Axis.YP.rotationDegrees(p.ry()));
+            if (p.rx() != 0) ps.mulPose(Axis.XP.rotationDegrees(p.rx()));
+            if (p.rz() != 0) ps.mulPose(Axis.ZP.rotationDegrees(p.rz()));
+            ps.scale(p.scale(), p.scale(), p.scale());
+            items.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ps, buffers, be.getLevel(), seed + i);
+            ps.popPose();
+        }
+        ps.popPose();
+    }
+
+    @Override
+    public int getViewDistance() {
+        return ArmouryConfig.renderDistance();
+    }
+
+}

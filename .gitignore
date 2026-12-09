@@ -1,0 +1,15 @@
+# build output
+.gradle/
+build/
+out/
+repo/
+*.class
+.idea/
+.vscode/
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!forge-1.20.1/gradle/wrapper/gradle-wrapper.jar
+*.args
+forge-1.20.1/build-log.txt
+forge-1.20.1/build-finished.txt

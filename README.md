@@ -1,9 +1,13 @@
 # TaCZ Armoury Gun Displays (`tacz_armoury`), NeoForge 1.21.1
 
+> **Repo:** `JamJoy2/tacz-armoury-gun-displays` (private). This mod builds inside the pack workspace (`JamJoy2/zct-reforged-pack`),
+> which holds the shared Gradle build in `zct/`. To set up a fresh PC: clone the pack repo, then run
+> `zct\restore-mods.bat` to clone the three mod repos into `zct\zct-cities`, `zct\zct-undead` and `zct\tacz-armoury`.
+
 Display blocks that show real TaCZ guns, ammo and attachments, and (later steps) the stocked armouries ZCT Cities
 builds with them: military bases, and a rare hidden armoury in cities.
 
-Status (10 Dec 2026, 0.4.0): Wall Display, Ammo Shelf, **Gun Rack** (step 3), small attachments drawn 2x. Stocking racks in ZCT Cities' armouries still to come. A Forge 1.20.1 port lives next door in `../tacz-armoury-1.20.1/`.
+Status (10 Dec 2026, 0.4.0): Wall Display, Ammo Shelf, **Gun Rack** (step 3), small attachments drawn 2x. Stocking racks in ZCT Cities' armouries still to come. A Forge 1.20.1 port lives next door in `forge-1.20.1/`.
 
 ## Blocks
 - **Wall Display** (steel, tan; three ComfyUI textures each, one picked at random per panel): a 2 px pegboard panel. Click a wall to put it on it (on a floor: it faces you).

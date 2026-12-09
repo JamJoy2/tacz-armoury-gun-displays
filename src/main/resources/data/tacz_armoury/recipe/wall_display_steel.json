@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["NNN", "PPP"],
+  "key": {"N": {"item": "minecraft:iron_nugget"}, "P": {"tag": "minecraft:planks"}},
+  "result": {"id": "tacz_armoury:wall_display_steel", "count": 4}
+}
