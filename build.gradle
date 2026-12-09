@@ -1,0 +1,89 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+    id 'idea'
+}
+
+// TaCZ Armoury Gun Displays: display blocks for TaCZ guns (pegboard wall panels, floor racks) and the stocked armouries.
+// Doesn't need ZCT Cities (Cities places the blocks itself). TaCZ through reflection, like the other ZCT mods.
+// No runs here: zct-undead's runClient starts the game with all three mods.
+
+version = mod_version
+group = mod_group_id
+
+// The core (plain Java, no Minecraft classes, tested offline: core/build.sh) is compiled straight into the mod.
+sourceSets.main.java {
+    srcDir('core/src/main/java')
+}
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            tacz_version_range     : tacz_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Core tests (plain Java, no game): .\gradlew armouryTests  (or sh tacz-armoury/core/build.sh with only a JDK)
+sourceSets {
+    armouryTest {
+        java.srcDir('core/src/test/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+tasks.register('armouryTests', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.armouryTest.runtimeClasspath
+    mainClass = 'com.jamjoy.taczarmoury.core.LayoutTests'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+// MIT licence text inside the jar
+tasks.named('jar') {
+    from('LICENSE')
+}
