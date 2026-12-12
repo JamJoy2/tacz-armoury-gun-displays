@@ -2,6 +2,7 @@ package com.jamjoy.taczarmoury.mod.block;
 
 import com.jamjoy.taczarmoury.core.ItemKind;
 import com.jamjoy.taczarmoury.core.WallLayout;
+import com.jamjoy.taczarmoury.mod.Permissions;
 import com.jamjoy.taczarmoury.mod.TaczItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class WallDisplayBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    /** 0.1.2: which of the three pegboard textures (ComfyUI renders); picked at random when placed. */
+    /** 0.1.2: which pegboard texture (0.3.1: four, from tools/gen_pegboard.py); picked at random when placed. */
     public static final int VARIANTS = 4;   // 0.3.1: four (clean, scuffed, stained, marked)
     public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, VARIANTS - 1);
 
@@ -113,6 +114,7 @@ public class WallDisplayBlock extends BaseEntityBlock {
     /** Forge 1.20.1: one use() for both; an item in hand goes to useItemOn, an empty main hand to useWithoutItem. */
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!Permissions.mayUse(player, level, pos)) return InteractionResult.PASS;   // Stage 2 (P11): look, don't touch
         ItemStack stack = player.getItemInHand(hand);
         if (!stack.isEmpty()) return useItemOn(stack, state, level, pos, player, hand, hit);
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;

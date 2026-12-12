@@ -2,6 +2,7 @@ package com.jamjoy.taczarmoury.mod.block;
 
 import com.jamjoy.taczarmoury.core.ItemKind;
 import com.jamjoy.taczarmoury.core.RackLayout;
+import com.jamjoy.taczarmoury.mod.Permissions;
 import com.jamjoy.taczarmoury.mod.TaczItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -143,6 +144,7 @@ public class GunRackBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;   // -> useWithoutItem
         if (!(level.getBlockEntity(pos) instanceof GunRackBlockEntity be)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!Permissions.mayUse(player, level, pos)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;   // Stage 2 (P11)
         ItemKind kind = TaczItems.kind(stack);
         if (!RackLayout.accepts(kind)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         double u = WallDisplayBlock.uv(state, pos, hit.getLocation())[0];
@@ -154,6 +156,7 @@ public class GunRackBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof GunRackBlockEntity be)) return InteractionResult.PASS;
+        if (!Permissions.mayUse(player, level, pos)) return InteractionResult.PASS;   // Stage 2 (P11): look, don't touch
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) player.openMenu(be);
             return InteractionResult.sidedSuccess(level.isClientSide);

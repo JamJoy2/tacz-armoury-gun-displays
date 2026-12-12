@@ -1,5 +1,6 @@
 package com.jamjoy.taczarmoury.mod.net;
 
+import com.jamjoy.taczarmoury.mod.Permissions;
 import com.jamjoy.taczarmoury.mod.block.GunRackBlock;
 import com.jamjoy.taczarmoury.mod.block.GunRackBlockEntity;
 import com.jamjoy.taczarmoury.mod.block.WallDisplayBlock;
@@ -38,6 +39,7 @@ public record MountPacket(BlockPos pos, float u, float v, boolean offhand) {
             if (player == null) return;
             ServerLevel level = player.serverLevel();
             if (!level.isLoaded(p.pos) || player.distanceToSqr(Vec3.atCenterOf(p.pos)) > 64.0) return;
+            if (!Permissions.mayUse(player, level, p.pos)) return;   // Stage 2 (P11): the packet skipped the build rules
             InteractionHand hand = p.offhand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
             boolean put = false;
             if (level.getBlockEntity(p.pos) instanceof WallDisplayBlockEntity be) {

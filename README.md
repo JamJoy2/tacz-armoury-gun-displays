@@ -7,10 +7,10 @@
 Display blocks that show real TaCZ guns, ammo and attachments, and (later steps) the stocked armouries ZCT Cities
 builds with them: military bases, and a rare hidden armoury in cities.
 
-Status (10 Dec 2026, 0.4.0): Wall Display, Ammo Shelf, **Gun Rack** (step 3), small attachments drawn 2x. Stocking racks in ZCT Cities' armouries still to come. A Forge 1.20.1 port lives next door in `forge-1.20.1/`.
+Status (12 Dec 2026, 0.4.2 released; `stage2-experimental` adds build-permission checks): Wall Display, Ammo Shelf, **Gun Rack** (step 3), attachments sized by type, guns at held size. ZCT Cities stocks the displays in its armouries at worldgen (the self-stocking step below is still to come). A Forge 1.20.1 port lives next door in `forge-1.20.1/`. The version number lives in `gradle.properties` (`mod_version`); docs below say `<version>` instead of repeating it.
 
 ## Blocks
-- **Wall Display** (steel, tan; three ComfyUI textures each, one picked at random per panel): a 2 px pegboard panel. Click a wall to put it on it (on a floor: it faces you).
+- **Wall Display** (steel, tan; four textures each (0.3.1), one picked at random per panel): a 2 px pegboard panel. Click a wall to put it on it (on a floor: it faces you).
   Four slots, as you face it: a long gun across the top half; a pistol bottom left; two small items (ammo or
   attachments) bottom right, stacked (the second above the first). Panels side by side read as one pegboard wall.
   - **Crouch + right-click** with a TaCZ gun / ammo / attachment: it goes in the slot you clicked, or the first free
@@ -25,7 +25,13 @@ Status (10 Dec 2026, 0.4.0): Wall Display, Ammo Shelf, **Gun Rack** (step 3), sm
 centre of the panel's front: right, up, out), a rotation (degrees) and a scale. In the dev game, edit the copy in
 `build/resources/main/...` or a resource pack at that path and press **F3+T**: no rebuild. Copy good numbers back.
 
-Config: `config/tacz_armoury-client.toml` (`renderDistance`, default 48 blocks).
+Config: `config/tacz_armoury-client.toml` (`renderDistance`, default 48 blocks; `fitRackGuns`, default true), and per
+world `serverconfig/tacz_armoury-server.toml` (Stage 2: `respectBuildPermissions`, default true: only players who may
+build at a display can mount or take; adventure / spectator mode and spawn protection look, don't touch).
+
+Tests: `sh core/build.sh` compiles the core and runs LayoutTests with only a JDK, no network. Since Stage 2,
+`.\gradlew build` runs them too (`check` depends on `armouryTests`; plain Java on classes the build already compiled).
+The Forge 1.20.1 build shares the same core, so one run covers both.
 
 ## Layout
 ```

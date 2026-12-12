@@ -24,6 +24,7 @@ public final class TaczArmoury {
         Reg.register(modBus);
         modBus.addListener(com.jamjoy.taczarmoury.mod.net.MountPayload::register);
         container.registerConfig(ModConfig.Type.CLIENT, ArmouryConfig.CLIENT_SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, ArmouryConfig.SERVER_SPEC);   // Stage 2 (P11): permissions
         if (FMLEnvironment.dist.isClient()) com.jamjoy.taczarmoury.mod.client.ArmouryClient.init(modBus);
         LOGGER.info("TaCZ Armoury Gun Displays {} loaded", container.getModInfo().getVersion());
     }

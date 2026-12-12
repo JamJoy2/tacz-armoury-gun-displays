@@ -2,6 +2,7 @@ package com.jamjoy.taczarmoury.mod.block;
 
 import com.jamjoy.taczarmoury.core.ItemKind;
 import com.jamjoy.taczarmoury.core.ShelfLayout;
+import com.jamjoy.taczarmoury.mod.Permissions;
 import com.jamjoy.taczarmoury.mod.TaczItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -129,6 +130,7 @@ public class AmmoShelfBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level.getBlockEntity(pos) instanceof AmmoShelfBlockEntity be)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!Permissions.mayUse(player, level, pos)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;   // Stage 2 (P11)
         ItemKind kind = TaczItems.kind(stack);
         if (!ShelfLayout.accepts(kind)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         double[] uv = WallDisplayBlock.uv(state, pos, hit.getLocation());
@@ -145,6 +147,7 @@ public class AmmoShelfBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof AmmoShelfBlockEntity be)) return InteractionResult.PASS;
+        if (!Permissions.mayUse(player, level, pos)) return InteractionResult.PASS;   // Stage 2 (P11): look, don't touch
         double[] uv = WallDisplayBlock.uv(state, pos, hit.getLocation());
         int slot = ShelfLayout.slotToTake(uv[0], uv[1], be.occupied());
         if (slot < 0) return InteractionResult.PASS;

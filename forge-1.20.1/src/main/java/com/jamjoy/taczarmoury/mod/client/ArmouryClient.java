@@ -4,6 +4,7 @@ import com.jamjoy.taczarmoury.core.ItemKind;
 import com.jamjoy.taczarmoury.core.RackLayout;
 import com.jamjoy.taczarmoury.core.WallLayout;
 import com.jamjoy.taczarmoury.mod.Reg;
+import com.jamjoy.taczarmoury.mod.Permissions;
 import com.jamjoy.taczarmoury.mod.TaczItems;
 import com.jamjoy.taczarmoury.mod.block.GunRackBlock;
 import com.jamjoy.taczarmoury.mod.block.GunRackBlockEntity;
@@ -72,6 +73,7 @@ public final class ArmouryClient {
         if (player == null || mc.level == null || !player.isShiftKeyDown()) return;
         if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
         BlockPos pos = hit.getBlockPos();
+        if (!Permissions.mayUse(player, mc.level, pos)) return;   // Stage 2 (P11): not allowed here: leave the click to TaCZ
         BlockState state = mc.level.getBlockState(pos);
         InteractionHand hand = e.getHand();
         ItemStack stack = player.getItemInHand(hand);

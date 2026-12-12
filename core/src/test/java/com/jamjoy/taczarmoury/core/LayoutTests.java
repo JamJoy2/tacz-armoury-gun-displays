@@ -18,6 +18,7 @@ public final class LayoutTests {
         shelf();
         rack();
         attachmentScale();
+        access();
         System.out.println("LayoutTests: " + checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -186,5 +187,17 @@ public final class LayoutTests {
             check(k[0] * h <= RackFit.TARGET_HEIGHT + 1e-4, "height " + h + " within the target");
             check(Math.abs(k[2] + k[0] * (-h / 3) - RackFit.FLOOR) < 1e-4, "height " + h + " on the floor");
         }
+    }
+
+    /** Stage 2 (P11): only a player who may build here can mount or take; the switch off restores the old rule. */
+    static void access() {
+        for (boolean b : new boolean[]{false, true}) {
+            for (boolean i : new boolean[]{false, true}) {
+                check(Access.mayUse(false, b, i), "switch off: everyone may (" + b + ", " + i + ")");
+                check(Access.mayUse(true, b, i) == (b && i), "switch on: build and interact both needed (" + b + ", " + i + ")");
+            }
+        }
+        check(!Access.mayUse(true, false, true), "adventure / spectator: look, don't touch");
+        check(!Access.mayUse(true, true, false), "spawn protection: look, don't touch");
     }
 }

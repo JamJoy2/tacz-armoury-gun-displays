@@ -1,13 +1,13 @@
 # TaCZ Armoury Gun Displays — Forge 1.20.1 (`tacz_armoury`)
 
-A port of the NeoForge 1.21.1 mod in the folder above (`..`) (0.4.0, 10 Dec 2026), because a player on CurseForge asked for
+A port of the NeoForge 1.21.1 mod in the folder above (`..`) (since 0.4.0, 10 Dec 2026; kept in step with it, version in `gradle.properties`), because a player on CurseForge asked for
 1.20.1. Same blocks, ids, recipes, poses and behaviour: Wall Display (steel, tan), Ammo Shelf, Gun Rack, small
 attachments drawn 2x. Needs Timeless and Classics Zero (TaCZ) 1.1.x for Forge 1.20.1.
 
 ## Build
 ```
 cd zct\tacz-armoury\forge-1.20.1
-.\gradlew build      # build\libs\tacz_armoury-1.20.1-0.4.0.jar
+.\gradlew build      # build\libs\tacz_armoury-1.20.1-<version>.jar (mod_version in gradle.properties)
 ```
 Its own Gradle build (Java 17, ModDevGradle's Forge flavour), not part of `zct\`'s NeoForge build. The first build
 downloads Forge 47 and Minecraft 1.20.1 (a few minutes). The plain-Java core (`ItemKind`, `WallLayout`, `ShelfLayout`,

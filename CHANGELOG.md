@@ -1,5 +1,15 @@
 # TaCZ Armoury Gun Displays changelog
 
+## Unreleased (stage2-experimental; the director sets the version)
+- **Displays respect build permissions** (Stage 2 P11: "Armoury mounting skips permission checks (grief on servers)"):
+  putting things on, taking them off, the crouch slot menu and the crouch + right-click mount packet now need a player
+  who may build there (not adventure or spectator mode, not inside spawn protection or outside the world border).
+  Core `Access` with tests. Per-world server config `respectBuildPermissions` (default true; false = as before). Both
+  Forge 1.20.1 and NeoForge 1.21.1.
+- `gradlew build` now runs the core LayoutTests (`check` depends on `armouryTests`).
+- Docs: README, CURSEFORGE-PAGE and the Forge README no longer name old 0.4.0 jars (`<version>` from
+  gradle.properties); the NeoForge mod description mentions the gun racks.
+
 ## 0.4.2 (12 Dec 2026)
 - **Crash fix** (player report): crouch + right-click with a TaCZ gun on any ordinary block (e.g. gray stained glass)
   crashed the game (`Cannot get property ... facing`). The client worked out a panel position before checking the

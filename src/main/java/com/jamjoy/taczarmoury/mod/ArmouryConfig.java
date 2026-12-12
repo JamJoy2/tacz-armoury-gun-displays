@@ -2,9 +2,14 @@ package com.jamjoy.taczarmoury.mod;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** config/tacz_armoury-client.toml. Fill rates (military ~30%, hidden ~15%) come with the stocking step. */
+/**
+ * config/tacz_armoury-client.toml, and (Stage 2) the per-world serverconfig/tacz_armoury-server.toml. Fill rates
+ * (military ~30%, hidden ~15%) come with the stocking step.
+ */
 public final class ArmouryConfig {
     public static final ModConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec SERVER_SPEC;
+    private static final ModConfigSpec.BooleanValue RESPECT_BUILD_PERMISSIONS;
     private static final ModConfigSpec.IntValue RENDER_DISTANCE;
     private static final ModConfigSpec.BooleanValue FIT_RACK_GUNS;
 
@@ -16,6 +21,18 @@ public final class ArmouryConfig {
                         "on the tray. false: use the gun_rack poses in poses.json exactly as written.")
                 .define("fitRackGuns", true);
         CLIENT_SPEC = b.build();
+
+        // Stage 2 (P11): server side, so the server owner decides (and the game syncs it to players)
+        ModConfigSpec.Builder sb = new ModConfigSpec.Builder();
+        RESPECT_BUILD_PERMISSIONS = sb.comment("Stage 2: only players who may build at a display (not in adventure or spectator mode, not inside",
+                        "spawn protection) can put things on it or take them off. false: anyone can, as before 0.4.3.")
+                .define("respectBuildPermissions", true);
+        SERVER_SPEC = sb.build();
+    }
+
+    /** On unless the server config says otherwise (also before the config has loaded). */
+    public static boolean respectBuildPermissions() {
+        return !SERVER_SPEC.isLoaded() || RESPECT_BUILD_PERMISSIONS.get();
     }
 
     private ArmouryConfig() {

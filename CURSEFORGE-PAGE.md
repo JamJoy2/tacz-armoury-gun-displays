@@ -86,16 +86,22 @@ Made by JamJoy. The pegboard textures are drawn by a small script in the source 
 
 ### File
 
-- **File (1.21.1):** `tacz-armoury/build/libs/tacz_armoury-0.4.0.jar` (from `.\gradlew build` in `zct\`)
-- **Display name:** TaCZ Armoury Gun Displays 0.4.0 (NeoForge 1.21.1)
-- **File (1.20.1):** `tacz-armoury/forge-1.20.1/build/libs/tacz_armoury-1.20.1-0.4.0.jar` (from `.\gradlew build` in `tacz-armoury\forge-1.20.1\`); game version 1.20.1, loader Forge
-- **Display name:** TaCZ Armoury Gun Displays 0.4.0 (Forge 1.20.1)
+`<version>` = `mod_version` in `gradle.properties` (and `forge-1.20.1/gradle.properties`; keep the two the same).
+
+- **File (1.21.1):** `tacz-armoury/build/libs/tacz_armoury-<version>.jar` (from `.\gradlew build` in `zct\`)
+- **Display name:** TaCZ Armoury Gun Displays `<version>` (NeoForge 1.21.1)
+- **File (1.20.1):** `tacz-armoury/forge-1.20.1/build/libs/tacz_armoury-1.20.1-<version>.jar` (from `.\gradlew build` in `tacz-armoury\forge-1.20.1\`); game version 1.20.1, loader Forge
+- **Display name:** TaCZ Armoury Gun Displays `<version>` (Forge 1.20.1)
 - **Release type:** Beta
 - **Game version:** 1.21.1, **Loader:** NeoForge, **Environment:** Client and Server
 - **Related projects:** Timeless and Classics Zero (TaCZ) as a *Required dependency*
 
 ### Changelog for this file
 
+> 0.4.2 (Beta): crash fix (crouch + right-click with a gun on an ordinary block), guns on the wall and the rack at the size you hold them.
+>
+> 0.4.1 (Beta): Gun Rack guns stand barrel up; attachments sized by type.
+>
 > 0.4.0 (Beta): new Gun Rack (four long guns upright), small attachments drawn 2x, and a Forge 1.20.1 version.
 >
 > 0.3.1, first public release (Beta):

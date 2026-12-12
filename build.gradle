@@ -71,6 +71,11 @@ tasks.register('armouryTests', JavaExec) {
     classpath = sourceSets.armouryTest.runtimeClasspath
     mainClass = 'com.jamjoy.taczarmoury.core.LayoutTests'
 }
+// Stage 2 (armoury audit: "gradlew build never runs LayoutTests"): `build` runs them through `check`. Plain Java on
+// classes the build already compiled: no extra downloads, no game, no network.
+tasks.named('check') {
+    dependsOn 'armouryTests'
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

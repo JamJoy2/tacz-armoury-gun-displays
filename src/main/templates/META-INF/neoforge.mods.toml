@@ -10,9 +10,9 @@ authors="JamJoy"
 logoFile="tacz_armoury_logo.png"
 credits="Needs Timeless and Classics Zero (TaCZ). Pegboard textures drawn by tools/gen_pegboard.py; logo made with Krea 2 Turbo and a 16x16 pixel-art LoRA."
 description='''
-Pegboard wall displays and ammo shelves for TaCZ guns, ammo and attachments. Hang rifles, pistols and gear on steel or
-tan pegboard panels with TaCZ's own 3D models, and stand ammo on shelves. Crouch + right-click to mount; sneak +
-right-click empty-handed for the slot menu.
+Pegboard wall displays, ammo shelves and gun racks for TaCZ guns, ammo and attachments. Hang rifles, pistols and gear
+on steel or tan pegboard panels with TaCZ's own 3D models, stand ammo on shelves and rifles in racks. Crouch +
+right-click to mount; sneak + right-click empty-handed for the slot menu.
 '''
 
 [[dependencies.${mod_id}]]

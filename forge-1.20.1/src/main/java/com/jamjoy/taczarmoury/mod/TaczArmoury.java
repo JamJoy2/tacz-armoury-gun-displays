@@ -26,6 +26,7 @@ public final class TaczArmoury {
         Reg.register(modBus);
         Net.register();
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ArmouryConfig.CLIENT_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ArmouryConfig.SERVER_SPEC);   // Stage 2 (P11): permissions
         if (FMLEnvironment.dist == Dist.CLIENT) com.jamjoy.taczarmoury.mod.client.ArmouryClient.init(modBus);
         LOGGER.info("TaCZ Armoury Gun Displays (Forge 1.20.1) loaded");
     }

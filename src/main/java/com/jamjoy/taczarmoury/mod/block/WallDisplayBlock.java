@@ -2,6 +2,7 @@ package com.jamjoy.taczarmoury.mod.block;
 
 import com.jamjoy.taczarmoury.core.ItemKind;
 import com.jamjoy.taczarmoury.core.WallLayout;
+import com.jamjoy.taczarmoury.mod.Permissions;
 import com.jamjoy.taczarmoury.mod.TaczItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -42,7 +43,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class WallDisplayBlock extends BaseEntityBlock {
     public static final MapCodec<WallDisplayBlock> CODEC = simpleCodec(WallDisplayBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    /** 0.1.2: which of the three pegboard textures (ComfyUI renders); picked at random when placed. */
+    /** 0.1.2: which pegboard texture (0.3.1: four, from tools/gen_pegboard.py); picked at random when placed. */
     public static final int VARIANTS = 4;   // 0.3.1: four (clean, scuffed, stained, marked)
     public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, VARIANTS - 1);
 
@@ -123,6 +124,7 @@ public class WallDisplayBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;   // -> useWithoutItem
         if (!(level.getBlockEntity(pos) instanceof WallDisplayBlockEntity be)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!Permissions.mayUse(player, level, pos)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;   // Stage 2 (P11)
         ItemKind kind = TaczItems.kind(stack);
         if (kind == ItemKind.OTHER) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;   // the item does its own thing
         double[] uv = uv(state, pos, hit.getLocation());
@@ -157,6 +159,7 @@ public class WallDisplayBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof WallDisplayBlockEntity be)) return InteractionResult.PASS;
+        if (!Permissions.mayUse(player, level, pos)) return InteractionResult.PASS;   // Stage 2 (P11): look, don't touch
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) player.openMenu(be);
             return InteractionResult.sidedSuccess(level.isClientSide);

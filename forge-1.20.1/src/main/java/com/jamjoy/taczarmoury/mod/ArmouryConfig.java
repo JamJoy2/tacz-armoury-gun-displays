@@ -2,9 +2,11 @@ package com.jamjoy.taczarmoury.mod;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-/** config/tacz_armoury-client.toml. */
+/** config/tacz_armoury-client.toml, and (Stage 2) the per-world serverconfig/tacz_armoury-server.toml. */
 public final class ArmouryConfig {
     public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final ForgeConfigSpec SERVER_SPEC;
+    private static final ForgeConfigSpec.BooleanValue RESPECT_BUILD_PERMISSIONS;
     private static final ForgeConfigSpec.IntValue RENDER_DISTANCE;
     private static final ForgeConfigSpec.BooleanValue FIT_RACK_GUNS;
 
@@ -16,6 +18,18 @@ public final class ArmouryConfig {
                         "on the tray. false: use the gun_rack poses in poses.json exactly as written.")
                 .define("fitRackGuns", true);
         CLIENT_SPEC = b.build();
+
+        // Stage 2 (P11): server side, so the server owner decides (and the game syncs it to players)
+        ForgeConfigSpec.Builder sb = new ForgeConfigSpec.Builder();
+        RESPECT_BUILD_PERMISSIONS = sb.comment("Stage 2: only players who may build at a display (not in adventure or spectator mode, not inside",
+                        "spawn protection) can put things on it or take them off. false: anyone can, as before 0.4.3.")
+                .define("respectBuildPermissions", true);
+        SERVER_SPEC = sb.build();
+    }
+
+    /** On unless the server config says otherwise (also before the config has loaded). */
+    public static boolean respectBuildPermissions() {
+        return !SERVER_SPEC.isLoaded() || RESPECT_BUILD_PERMISSIONS.get();
     }
 
     private ArmouryConfig() {
