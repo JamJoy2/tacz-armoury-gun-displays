@@ -6,15 +6,23 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class ArmouryConfig {
     public static final ForgeConfigSpec CLIENT_SPEC;
     private static final ForgeConfigSpec.IntValue RENDER_DISTANCE;
+    private static final ForgeConfigSpec.BooleanValue FIT_RACK_GUNS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         RENDER_DISTANCE = b.comment("How far away (blocks) guns on displays are drawn. Lower it if a full armoury costs FPS.")
                 .defineInRange("renderDistance", 48, 8, 128);
+        FIT_RACK_GUNS = b.comment("0.4.2: Gun Racks size each gun to its real model (gun packs draw guns at different sizes) and stand it",
+                        "on the tray. false: use the gun_rack poses in poses.json exactly as written.")
+                .define("fitRackGuns", true);
         CLIENT_SPEC = b.build();
     }
 
     private ArmouryConfig() {
+    }
+
+    public static boolean fitRackGuns() {
+        return !CLIENT_SPEC.isLoaded() || FIT_RACK_GUNS.get();
     }
 
     public static int renderDistance() {

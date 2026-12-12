@@ -107,7 +107,8 @@ public class WallDisplayBlock extends BaseEntityBlock {
     /** Where on the panel a hit is, as you face it: u left to right, v bottom to top (0..1). */
     static double[] uv(BlockState state, BlockPos pos, Vec3 hit) {
         double lx = hit.x - pos.getX(), ly = hit.y - pos.getY(), lz = hit.z - pos.getZ();
-        Direction right = state.getValue(FACING).getCounterClockWise();   // your right hand, facing the panel
+        // 0.4.2: a block without FACING falls back to SOUTH instead of crashing
+        Direction right = state.getOptionalValue(FACING).orElse(Direction.SOUTH).getCounterClockWise();   // your right hand, facing the panel
         double u = switch (right) {
             case EAST -> lx;
             case WEST -> 1 - lx;

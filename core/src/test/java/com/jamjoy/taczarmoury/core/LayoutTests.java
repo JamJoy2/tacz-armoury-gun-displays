@@ -10,6 +10,7 @@ public final class LayoutTests {
     private static long checks = 0;
 
     public static void main(String[] args) {
+        rackFit();
         kinds();
         slots();
         areas();
@@ -155,6 +156,35 @@ public final class LayoutTests {
         if (!ok) {
             failures++;
             if (failures <= 20) System.out.println("FAIL: " + what);
+        }
+    }
+
+    /** 0.4.2: fitting guns of any size to the rack. */
+    static void rackFit() {
+        // a 3-block-tall model asked for at 0.85 is shrunk to the target, stands on the floor, centred on its slot
+        float[] f = RackFit.fit(new float[]{-0.2f, -1.6f, -0.1f}, new float[]{0.4f, 1.4f, 0.1f}, 0.34f, 0f, 0.85f);
+        check(f != null, "a measured gun fits");
+        float s = f[0];
+        check(Math.abs(s * 3.0f - RackFit.TARGET_HEIGHT) < 1e-4, "tall gun shrunk to the target height");
+        check(Math.abs(f[2] + s * -1.6f - RackFit.FLOOR) < 1e-4, "its bottom on the rack floor");
+        check(Math.abs(f[1] + s * 0.1f - 0.34f) < 1e-4, "centred across its slot");
+        check(Math.abs(f[3] + s * 0f - 0f) < 1e-4, "centred in depth");
+        check(f[2] + s * 1.4f - RackFit.FLOOR <= RackFit.TARGET_HEIGHT + 1e-4, "no taller than the target");
+        // a gun that fits is drawn at exactly the size asked for (the wall's)
+        float[] g = RackFit.fit(new float[]{0, 0, 0}, new float[]{0.2f, 0.5f, 0.1f}, 0f, 0f, 0.85f);
+        check(g != null && Math.abs(g[0] - 0.85f) < 1e-6, "short gun keeps the asked size");
+        float[] w = RackFit.fit(new float[]{-0.3f, -1.0f, -0.1f}, new float[]{0.3f, 1.0f, 0.1f}, 0f, 0f, 0.47f);
+        check(w != null && Math.abs(w[0] - 0.47f) < 1e-6, "a normal rifle at the wall's held size (0.94 x 0.5) is drawn at that size");
+        check(Math.abs(g[2] - RackFit.FLOOR) < 1e-4, "short gun stands on the floor too");
+        // unmeasurable models fall back to the pose
+        check(RackFit.fit(null, null, 0, 0, 0.85f) == null, "nothing measured: pose");
+        check(RackFit.fit(new float[]{0, 1, 0}, new float[]{0, 1, 0}, 0, 0, 0.85f) == null, "flat: pose");
+        check(RackFit.fit(new float[]{0, Float.NaN, 0}, new float[]{0, 1, 0}, 0, 0, 0.85f) == null, "NaN: pose");
+        // every size from tiny to huge: within the target, on the floor
+        for (float h = 0.05f; h < 12f; h *= 1.3f) {
+            float[] k = RackFit.fit(new float[]{-1, -h / 3, -1}, new float[]{1, 2 * h / 3, 1}, 0.115f, 0.05f, 0.85f);
+            check(k[0] * h <= RackFit.TARGET_HEIGHT + 1e-4, "height " + h + " within the target");
+            check(Math.abs(k[2] + k[0] * (-h / 3) - RackFit.FLOOR) < 1e-4, "height " + h + " on the floor");
         }
     }
 }

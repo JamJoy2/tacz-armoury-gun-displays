@@ -1,5 +1,22 @@
 # TaCZ Armoury Gun Displays changelog
 
+## 0.4.2 (12 Dec 2026)
+- **Crash fix** (player report): crouch + right-click with a TaCZ gun on any ordinary block (e.g. gray stained glass)
+  crashed the game (`Cannot get property ... facing`). The client worked out a panel position before checking the
+  block was a Wall Display or Gun Rack. It now checks first, and the panel maths falls back safely on a block with no
+  facing. Both Forge 1.20.1 and NeoForge 1.21.1.
+- **Guns on the Wall Display at held size** (James: "wayyy too big on the wall, make them the same size as when the
+  player is holding them"): TaCZ draws a gun in an item frame (FIXED) at twice its held size. The display now reads
+  each gun's own thirdperson / fixed scale from TaCZ (packs that set their own sizes are respected; 0.5 if it can't
+  be read) and the long gun and pistol slots are 0.94 (the player model's scale). Attachments, ammo and the Gun Rack
+  are unchanged.
+- **Gun Rack: guns the same size as on the Wall Display** (James: "the gun rack still renders the model a bit
+  large ... the wall is the correct size"): the rack now draws each gun at its held size like the wall (pose scale
+  0.94 times the gun's thirdperson / fixed scale from TaCZ). Each gun's model is measured once (cached, cleared on
+  F3+T) so it stands on the tray, centred in its slot, whatever the pack; anything still taller than 1.6 blocks is
+  shrunk. Core RackFit with tests. Client config `fitRackGuns` (on) goes back to the poses' offsets as written. Both
+  Forge 1.20.1 and NeoForge 1.21.1.
+
 ## 0.4.1 (10 Dec 2026)
 - **Gun Rack: guns stand barrel up** (they were upside down, stock up) and a touch smaller (0.85) so four fit
   without crowding. poses.json "gun_rack" rotation is now [0, 125, -90].

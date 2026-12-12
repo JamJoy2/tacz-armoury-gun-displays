@@ -77,10 +77,13 @@ public final class ArmouryClient {
         ItemStack stack = player.getItemInHand(hand);
         ItemKind kind = TaczItems.kind(stack);
         if (kind == ItemKind.OTHER) return;
-        double[] uv = WallDisplayBlock.panelUv(state, pos, hit.getLocation());
+        // 0.4.2: only work out the panel position once we know it's one of ours (other blocks have no FACING: crash)
+        double[] uv;
         if (state.getBlock() instanceof WallDisplayBlock && mc.level.getBlockEntity(pos) instanceof WallDisplayBlockEntity be) {
+            uv = WallDisplayBlock.panelUv(state, pos, hit.getLocation());
             if (WallLayout.slotToPut(uv[0], uv[1], kind, be.occupied()) < 0) return;   // no room: leave the click alone
         } else if (state.getBlock() instanceof GunRackBlock && mc.level.getBlockEntity(pos) instanceof GunRackBlockEntity rack) {
+            uv = WallDisplayBlock.panelUv(state, pos, hit.getLocation());
             if (RackLayout.slotToPut(uv[0], kind, rack.occupied()) < 0) return;
         } else {
             return;

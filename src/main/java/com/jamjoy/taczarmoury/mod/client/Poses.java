@@ -54,6 +54,7 @@ public final class Poses implements ResourceManagerReloadListener {
 
     @Override
     public void onResourceManagerReload(ResourceManager rm) {
+        GunBounds.clear();   // 0.4.2: models (gun packs) may have changed: measure the rack's guns again
         Optional<Resource> res = rm.getResource(FILE);
         if (res.isEmpty()) {
             TaczArmoury.LOGGER.warn("TaCZ Armoury Gun Displays: {} is missing, items on displays use a fallback pose", FILE);

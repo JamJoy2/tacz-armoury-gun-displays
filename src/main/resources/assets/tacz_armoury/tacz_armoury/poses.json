@@ -1,5 +1,5 @@
 {
-  "_comment": "Where items sit on displays. Blocks from the centre of the panel's front face: offset [right, up, out]; rotation [x, y, z] degrees (Y, then X, then Z); scale (an item frame draws at 0.5). Edit and press F3+T in game to see it, no rebuild. For the ammo_shelf the origin is the centre of the back panel's front face. One entry per slot, by item kind: long_gun, pistol, ammo, ammo_box, attachment (or default). gun_rack: origin = the block's centre; guns stand barrel up (rotation z -90 stands them barrel up; 90 is barrel down). attachment_scale: size multiplier per TaCZ attachment type, on top of the slot's scale.",
+  "_comment": "Where items sit on displays. Blocks from the centre of the panel's front face: offset [right, up, out]; rotation [x, y, z] degrees (Y, then X, then Z); scale (an item frame draws at 0.5). Edit and press F3+T in game to see it, no rebuild. For the ammo_shelf the origin is the centre of the back panel's front face. One entry per slot, by item kind: long_gun, pistol, ammo, ammo_box, attachment (or default). gun_rack: origin = the block's centre; guns stand barrel up (rotation z -90 stands them barrel up; 90 is barrel down). attachment_scale: size multiplier per TaCZ attachment type, on top of the slot's scale. 0.4.2: wall guns are multiplied by each gun's TaCZ thirdperson/fixed scale, so a long_gun or pistol scale of 0.94 (the player model's own scale) draws a gun at the size it is in your hand.",
   "wall_display": [
     {
       "_slot": "0: long gun, across the top half",
@@ -14,7 +14,7 @@
           180,
           0
         ],
-        "scale": 0.95
+        "scale": 0.94
       }
     },
     {
@@ -30,7 +30,7 @@
           180,
           0
         ],
-        "scale": 0.6
+        "scale": 0.94
       }
     },
     {
@@ -317,7 +317,7 @@
           125,
           -90
         ],
-        "scale": 0.85
+        "scale": 0.94
       }
     },
     {
@@ -333,7 +333,7 @@
           125,
           -90
         ],
-        "scale": 0.85
+        "scale": 0.94
       }
     },
     {
@@ -349,7 +349,7 @@
           125,
           -90
         ],
-        "scale": 0.85
+        "scale": 0.94
       }
     },
     {
@@ -365,7 +365,7 @@
           125,
           -90
         ],
-        "scale": 0.85
+        "scale": 0.94
       }
     }
   ]

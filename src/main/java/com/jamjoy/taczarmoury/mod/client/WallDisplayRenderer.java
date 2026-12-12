@@ -53,6 +53,7 @@ public class WallDisplayRenderer implements BlockEntityRenderer<WallDisplayBlock
             if (p.rz() != 0) ps.mulPose(Axis.ZP.rotationDegrees(p.rz()));
             float sc = p.scale();
             if (be.kind(i) == ItemKind.ATTACHMENT) sc *= Poses.attachmentScale(be.attachmentType(i));   // 0.4.0: 2x small ones
+            else if (be.kind(i) == ItemKind.LONG_GUN || be.kind(i) == ItemKind.PISTOL) sc *= GunHeldScale.of(stack);   // 0.4.2: held size
             ps.scale(sc, sc, sc);
             items.renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ps, buffers, be.getLevel(), seed + i);
             ps.popPose();
